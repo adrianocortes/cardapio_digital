@@ -1,0 +1,34 @@
+# =============================================================================
+# .gitignore — Ponto Árabe
+# =============================================================================
+
+# ── Credenciais e configuração local ─────────────────────────────────────────
+deploy.sh                        # Contém lógica de deploy — NUNCA commitar (template via SPEC-008)
+infra/.env                       # Variáveis de ambiente Docker local
+src/theme                        # Symlink local de dev — cada dev aponta para seu tema ativo
+instances/*.sh                   # Configurações por instância com credenciais reais
+!instances/exemplo.sh            # O template é seguro commitar
+.env
+.env.*
+!.env.example                    # .env.example é seguro commitar (sem valores reais)
+
+# ── Uploads de usuários (gerados em runtime) ──────────────────────────────────
+src/assets/images/produtos/
+
+# ── Sistema operacional ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDEs e editores ───────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+infra/mysql_data/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log

@@ -1,0 +1,44 @@
+services:
+
+  app:
+    build:
+      context: ../
+      dockerfile: infra/php/Dockerfile
+    container_name: pontoarabe-app
+    ports:
+      - "8080:80"
+    volumes:
+      - ../:/var/www/pontoarabe
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-pontoarabe}
+      DB_USER: ${DB_USER:-pontoarabe}
+      DB_PASS: ${DB_PASS:-pontoarabe}
+
+  db:
+    build:
+      context: .
+      dockerfile: mysql/Dockerfile
+    container_name: pontoarabe-db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ../db/migrations:/docker-entrypoint-initdb.d
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-rootpass}
+      MARIADB_DATABASE: ${DB_NAME:-pontoarabe}
+      MARIADB_USER: ${DB_USER:-pontoarabe}
+      MARIADB_PASSWORD: ${DB_PASS:-pontoarabe}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  mysql_data:

@@ -1,0 +1,34 @@
+Options -Indexes +FollowSymLinks
+
+RewriteEngine On
+
+# Rotas dos relatórios vêm ANTES do bloco de arquivos/dirs reais
+# (a pasta admin/relatorios/ existe no disco e seria bloqueada como dir)
+RewriteRule ^admin/configuracoes$        admin/configuracoes.php [L]
+RewriteRule ^admin/relatorios/?$         admin/relatorios/resumo.php [QSA,L]
+RewriteRule ^admin/relatorios/resumo/?$  admin/relatorios/resumo.php [QSA,L]
+RewriteRule ^admin/relatorios/detalhe/?$ admin/relatorios/detalhe.php [QSA,L]
+
+# Serve arquivos e diretórios reais diretamente (assets, etc.)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Rotas limpas
+RewriteRule ^login$                    login.php [L]
+RewriteRule ^logout$                   logout.php [L]
+RewriteRule ^admin/usuarios$           admin/usuarios/index.php [L]
+RewriteRule ^admin/usuarios/novo$      admin/usuarios/novo.php [L]
+RewriteRule ^admin/usuarios/editar$    admin/usuarios/editar.php [QSA,L]
+RewriteRule ^admin/produtos$           admin/produtos/index.php [L]
+RewriteRule ^admin/produtos/novo$      admin/produtos/novo.php [L]
+RewriteRule ^admin/produtos/editar$    admin/produtos/editar.php [QSA,L]
+RewriteRule ^painel$                   painel/index.php [L]
+
+RewriteRule ^carrinho$      carrinho.php [L]
+RewriteRule ^confirmar$     confirmar.php [L]
+RewriteRule ^pedido$        pedido.php [L]
+RewriteRule ^sucesso$       sucesso.php [L]
+RewriteRule ^indisponivel$  indisponivel.php [L]
+RewriteRule ^api/pedidos$   api/pedidos.php [L]
+RewriteRule ^painel/acao$   painel/acao.php [L]
